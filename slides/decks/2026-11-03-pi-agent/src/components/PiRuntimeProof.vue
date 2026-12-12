@@ -15,7 +15,7 @@ const output = computed(() => current.value < 4 ? record.results[current.value].
 
 <template>
   <section class="runtime-proof">
-    <div class="proof-disclosure">Pi core 1.4.0 真实运行 <span>模型回复预设 · 自定义教学工具</span></div>
+    <div class="proof-disclosure">Pi core 1.4.0 真实运行 <span>模型回复预设 · 自定义教学工具 · 核对版本，当前已更新到 1.9.x</span></div>
     <div class="proof-composition">
       <div class="proof-phases">
         <div v-for="(phase, n) in phases" :key="phase.label" :class="{ current: current === n, past: current > n }"><span>0{{ n + 1 }}</span><div>{{ phase.label }}<small>{{ phase.detail }}</small></div></div>

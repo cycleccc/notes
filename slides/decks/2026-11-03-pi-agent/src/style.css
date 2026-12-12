@@ -98,3 +98,60 @@
 .choices-row { border-bottom:1px solid #ffffff15; padding:12px 0; line-height:1.4; color:#61596e; transition:color .5s,transform .5s; font-size:17px; }
 .choices-row b { font-weight:400; font-size:21px; }.choices-row.current { color:#e4d5ee; transform:translateX(4px); }.choices-row.current b { color:#cfb4ea; }.choices-row.past { color:#9a90a7; }
 .choices-takeaway { color:#cdbbd9; font-size:21px; margin-top:22px; }
+
+/* Tutorial map: the whole 17-chapter series in four groups. */
+.slidev-layout.talk-map h1 { font:46px/1.25 var(--display); margin:4px 0 0; letter-spacing:-.04em; }
+.talk-map .slide-lead { margin-top:11px; }
+.map-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px 34px; margin-top:22px; }
+.map-card { border-top:1px solid #ffffff1c; padding:12px 0 0; }
+.map-index { font:11px ui-monospace,monospace; color:#6d6480; margin-right:14px; vertical-align:middle; }
+.map-card b { font-size:21px; font-weight:400; color:#e0d2ec; vertical-align:middle; }
+.slidev-layout .map-card p { font:12px/1.55 ui-monospace,"Microsoft YaHei",monospace; color:#8f869d; margin:8px 0 0; }
+.map-card em { display:block; font-style:normal; font-size:15px; line-height:1.6; color:#aaa0b7; margin-top:7px; }
+.map-foot { font-size:12px; color:#7d7489; margin-top:16px; }
+
+/* Loop stop conditions and intervention. */
+.talk-loop-control .code-composition { grid-template-columns:1.35fr 1fr; gap:34px; margin-top:24px; }
+.talk-loop-control .slidev-code { font-size:13px!important; line-height:1.75!important; }
+.loop-rows>div { display:block; margin-bottom:14px; }
+.loop-rows span { font:11px ui-monospace,monospace; margin-right:13px; }
+.loop-rows b { font-size:19px; font-weight:400; }
+.loop-detail { display:block; font-style:normal; font-size:14px; line-height:1.6; color:#8d839a; margin-top:6px; }
+.loop-rows>div.current .loop-detail { color:#c3b6d1; }
+
+/* Tool pipeline: three steps plus the error-as-message rule. */
+.pipeline-steps { margin-top:36px; }
+.pipeline-steps>div { display:grid; grid-template-columns:44px 168px 1fr; column-gap:16px; align-items:baseline; border-bottom:1px solid #ffffff15; padding:17px 0; color:#5d5569; transition:color .5s,transform .5s; }
+.pipeline-steps>div.current { color:#e6d8ef; transform:translateX(5px); }
+.pipeline-steps span { font:11px ui-monospace,monospace; }
+.pipeline-steps b { font-size:22px; font-weight:400; }
+.pipeline-steps em { font-style:normal; font-size:16px; line-height:1.6; color:#8b8198; }
+.pipeline-steps>div.current em { color:#b9adc6; }
+.pipeline-error { display:grid; grid-template-columns:168px 1fr; column-gap:16px; margin-top:28px; padding-left:60px; }
+.pipeline-error>span { font:20px var(--display); color:#efc99b; }
+.slidev-layout .pipeline-error p { font-size:16px; line-height:1.7; color:#a99eb3; margin:0; }
+.pipeline-error code { font:14px ui-monospace,monospace; color:#cbbdff; background:none; padding:0; }
+
+/* Two event channels and the decision points only extensions receive. */
+.slidev-layout.talk-hooks h1 { font:46px/1.25 var(--display); margin:4px 0 0; letter-spacing:-.04em; }
+.talk-hooks .slide-lead { margin-top:11px; }
+.hooks-grid { display:grid; grid-template-columns:1fr 1fr; gap:44px; margin-top:24px; }
+.hooks-col { border-top:1px solid #ffffff1c; padding-top:14px; color:#5d5569; transition:color .5s,transform .5s; }
+.hooks-col.current { color:#e6d8ef; transform:translateY(-3px); }
+.hooks-tag { display:block; font:12px ui-monospace,monospace; color:#8e7fa6; letter-spacing:.06em; }
+.hooks-col b { display:block; font:26px/1.35 var(--display); font-weight:400; margin-top:7px; }
+.hooks-col em { display:block; font-style:normal; font-size:15px; line-height:1.6; color:#958a9f; margin-top:8px; }
+.hooks-col.current em { color:#b9adc6; }
+.hooks-points { margin-top:22px; border-left:2px solid #c8b6ff; padding-left:22px; }
+.hooks-points>span { display:block; font-size:13px; color:#b5a6c9; margin-bottom:11px; }
+.hooks-points>div { display:grid; grid-template-columns:140px 1fr; row-gap:7px; align-items:baseline; }
+.hooks-points code { font:15px ui-monospace,Consolas,monospace; color:#d6c8e8; background:none; padding:0; }
+.hooks-points i { font-style:normal; font-size:15px; color:#a79cac; }
+.hooks-foot { font-size:12px; color:#7d7489; margin-top:16px; }
+
+/* Post-talk reading routes by intent. */
+.reading-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:34px; margin-top:34px; }
+.reading-grid>div { border-top:1px solid #ffffff1c; padding-top:16px; }
+.reading-tag { display:block; font:12px ui-monospace,monospace; color:#8e7fa6; letter-spacing:.06em; margin-bottom:15px; }
+.reading-grid b { display:block; font-size:18px; font-weight:400; color:#ddd0ea; line-height:1.75; }
+.reading-grid em { display:block; font-style:normal; font-size:14px; line-height:1.65; color:#8f869d; margin-top:13px; }

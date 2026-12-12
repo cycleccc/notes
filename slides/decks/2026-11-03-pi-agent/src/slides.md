@@ -45,6 +45,70 @@ fonts:
 -->
 
 ---
+name: map
+class: talk-map
+clicks: 3
+---
+
+<div class="section-label">先给一张地图</div>
+<h1>这套教程，讲了 17 章。</h1>
+<div class="slide-lead">今天讲主线；其余按需精读，课后可以自己走一遍。</div>
+
+<div class="map-grid">
+<div class="map-card">
+<span class="map-index">01</span>
+<b>循环与工具</b>
+<p>M03 Agent Loop · M05 工具系统 · M04 模型调用</p>
+<em>模型提出请求，Harness 用一条受控管道执行，再把结果变回输入。</em>
+</div>
+<div class="map-card" v-click="1">
+<span class="map-index">02</span>
+<b>上下文与状态</b>
+<p>M06 消息 · M08 上下文工程 · M09 压缩 · M10 会话</p>
+<em>窗口有限、任务会中断，所以要分层裁剪、摘要，和可回退的存储。</em>
+</div>
+<div class="map-card" v-click="2">
+<span class="map-index">03</span>
+<b>扩展与接入</b>
+<p>M07 事件驱动 · M02 三层架构 · M01 定位</p>
+<em>能力不写死在工具里，而是挂在固定环节上。</em>
+</div>
+<div class="map-card" v-click="3">
+<span class="map-index">04</span>
+<b>二次开发落地</b>
+<p>P01 环境 · P03 模型配置 · P04 人设 · P05 工具 · P06 事件 · P07 上线</p>
+<em>从 12 行跑通，到接内网模型、覆盖人设、封装成服务。</em>
+</div>
+</div>
+
+<div class="map-foot">教程基于 Pi v0.80.2 / v0.83.0；机制仍然成立，细节以官方文档与源码为准。</div>
+
+<!--
+**本页目标｜约 1 分 30 秒**
+
+先给全局地图，让听众知道今天讲的是哪一部分、其余部分课后怎么找。
+
+**按画面讲**
+
+- 初始，第一组：“今天的主线在这一组：循环、工具、模型调用。也就是模型提出请求，Harness 执行，再把结果变回输入。”
+- 点击 1，上下文与状态：“这一组回答两个约束：窗口有限、任务会中断。所以要分层裁剪、摘要，还要能回退的存储。”
+- 点击 2，扩展与接入：“这一组回答能力从哪来：不写死在工具里，而是挂在固定环节上。”
+- 点击 3，二次开发落地：“这一组是动手的部分：从跑通第一个 Agent，到接内网模型、覆盖人设、封装成服务。”
+
+**讲解提醒**
+
+只报组名和一句话，不逐章展开。目的是让听众知道“还有哪些内容”，方便课后自己读。
+
+**过渡**
+
+“先从大家都做过的小任务开始：修一个空值报错。”
+
+**来源备查，不用念**
+
+来源：https://www.dgzhuya.com/ 首页章节列表；Pi 官方文档 how-pi-works.md。
+-->
+
+---
 name: goal
 class: talk-question
 clicks: 2
@@ -250,18 +314,77 @@ while (true) {
 -->
 
 ---
+name: loop-control
+class: talk-code talk-loop-control
+clicks: 3
+---
+
+<h1>循环怎么停，也能被干预。</h1>
+<div class="slide-lead">一个 turn 是一次模型调用加一批工具；一次完整运行是多个 turn。</div>
+
+<div class="code-composition">
+<div class="code-work">
+<div class="code-filename">agent-loop.ts · 内核与叠加</div>
+
+```ts
+while (true) {
+  const reply = await model(messages)
+  if (!reply.toolCall) break        // 没有工具请求，这一轮就结束
+  const result = await tools.run(reply.toolCall)
+  messages.push(reply, toolResult(result))
+}
+```
+
+<div class="pseudocode-note">职责伪代码，非 Pi API；Pi 用 stopReason 标记这次回复为什么结束</div>
+</div>
+<div class="code-explanation loop-rows">
+<div :class="{ current: $clicks === 0 }"><span>01</span><b>内核</b><em class="loop-detail">十几行就是全部：有工具请求就继续，没有就停。决策外包给模型输出，代码只做最简单的信号判断。</em></div>
+<div :class="{ current: $clicks === 1 }"><span>02</span><b>停止信号</b><em class="loop-detail">stopReason 区分 toolUse、stop、error、aborted；出错或被取消时，循环不会当成正常结束。</em></div>
+<div :class="{ current: $clicks === 2 }"><span>03</span><b>两种干预</b><em class="loop-detail">steering：工具跑着时插话，等这批工具跑完再注入。followUp：Agent 本来要停时，追加一件事继续跑。</em></div>
+</div>
+</div>
+
+<!--
+**本页目标｜约 2 分钟**
+
+补上“整个循环”里最容易漏的一半：什么时候停，以及中途怎么改变它。
+
+**按画面讲**
+
+- 初始，内核：“循环本身只有十几行。模型输出里有工具请求就继续，没有就结束。真正的决策在模型那边，代码只判断一个信号。”
+- 点击 1，停止信号：“结束不等于成功。Pi 用 stopReason 区分这次回复为什么结束：toolUse 表示还要继续，stop 表示自然结束，error 和 aborted 表示出错或被取消。出错时不能当成正常完成。”
+- 点击 2，两种干预：“运行中你可以插话。steering 是工具正在跑的时候说‘别改那个文件了’，它会等这一批工具跑完再注入。followUp 是 Agent 本来要收工了，你再追加一句‘顺便把结果总结一下’，它会再跑一轮。”
+
+**关键一句**
+
+内核是所有 Agent 的通用法则，叠加是产品按需加的功能。做自己的 Agent 时，先把内核搭对，再按场景加叠加。
+
+**边界说明**
+
+这里省略了校验、错误处理、取消与钩子的实现细节。真实循环还要处理模型返回 length、工具批次全部 terminate 等情况，以固定版本源码为准。
+
+**过渡**
+
+“把这几行代码放回任务里，看一次完整过程。”
+
+**来源备查，不用念**
+
+来源：Pi 固定版本 agent-loop.ts 与 packages/agent/README.md 的 Event Flow、Steering and Follow-up；教程 ch03-agent-loop。
+-->
+
+---
 name: replay
 class: talk-demo
 clicks: 7
 ---
 
 <h1>看一次完整的修复。</h1>
-<RepairReplay :step="$clicks" :active="$slidev.nav.currentPage === 6" @step="$slidev.nav.go(6, $event)" @next="$slidev.nav.nextSlide()" @previous="$slidev.nav.prevSlide(true)" />
+<RepairReplay :step="$clicks" :active="$slidev.nav.currentPage === 8" @step="$slidev.nav.go(8, $event)" @next="$slidev.nav.nextSlide()" @previous="$slidev.nav.prevSlide(true)" />
 
 <!--
 **本页目标｜约 3 分钟**
 
-用同一个任务串起完整过程。本页负责建立直觉，第 12 页只核对 Pi 核心的实际运行。
+用同一个任务串起完整过程。本页负责建立直觉，第 15 页只核对 Pi 核心的实际运行。
 
 **操作**
 
@@ -446,7 +569,7 @@ clicks: 3
 
 **操作提醒**
 
-本页继续翻到第 11 页，再看第 12 页核心实验。不在这里切换终端。完整 Pi 真实模型演示是可选项，只有事先决定加入并准备好，才放在第 12 页之后。
+本页继续翻到第 13 页，再看第 15 页核心实验。不在这里切换终端。完整 Pi 真实模型演示是可选项，只有事先决定加入并准备好，才放在第 15 页之后。
 
 **过渡**
 
@@ -549,6 +672,56 @@ const validatedArgs = validateToolArguments(tool, preparedToolCall);
 -->
 
 ---
+name: pipeline
+class: talk-code talk-pipeline
+clicks: 3
+---
+
+<h1>工具是一条管道，不是一个函数。</h1>
+<div class="slide-lead">同一个请求，要穿过校验、钩子、执行与结果封装。</div>
+
+<div class="pipeline-steps">
+<div :class="{ current: $clicks === 0 }"><span>01</span><b>校验参数</b><em>按工具的 Schema 检查模型给的参数，不合法就不执行</em></div>
+<div :class="{ current: $clicks === 1 }"><span>02</span><b>前置钩子</b><em>beforeToolCall：可以拦截这次调用，或改写参数</em></div>
+<div :class="{ current: $clicks === 2 }"><span>03</span><b>执行与回传</b><em>execute 真正读写环境；出错也封装成一条结果消息</em></div>
+</div>
+
+<div class="pipeline-error" v-click="2">
+<span>错误即消息</span>
+<p>工具失败不会打断循环：异常被框架捕获，编码成一条 <code>isError: true</code> 的结果交回模型，由模型决定重试、换路径或如实报告。</p>
+</div>
+
+<div class="bottom-note">为什么拦截不写在工具里：通用策略与业务工具解耦；等 execute 开始，副作用已经发生了。</div>
+
+<!--
+**本页目标｜约 2 分钟**
+
+把“调用工具”从一个函数调用，纠正成一条受控管道，并解释错误为什么不直接抛出。
+
+**按画面讲**
+
+- 初始，校验参数：“模型给的参数不一定合法。它可能把数字传成字符串，或者少传一个必填项。这一步按工具的 Schema 检查，不合法就不执行。”
+- 点击 1，前置钩子：“校验通过后、执行之前，有一个钩子。它可以拦住这次调用，也可以改写参数。权限检查、审计、危险操作拦截都在这里。”
+- 点击 2，执行与回传：“最后才是真正读写环境。如果执行失败，框架不会让异常穿透打断循环，而是封装成一条带 isError 标记的结果消息交回模型。”
+
+**关键一句**
+
+错误信息写得越具体，模型纠错能力越强。只回一句“查询失败”，模型只能瞎猜；告诉它“表不存在，库里只有 sales、products、users”，它马上知道换表名。
+
+**边界说明**
+
+Pi 的完整管道在前后还各有一步：参数预处理和后置钩子（可修改结果）。本页只保留三步，细节以固定版本源码为准。
+
+**过渡**
+
+“管道讲完了，接下来用真实 Pi 核心跑一遍，核对结果有没有回到下一次输入。”
+
+**来源备查，不用念**
+
+来源：Pi 固定版本 agent-loop.ts 的 prepareToolCall 与 executePreparedToolCall；packages/agent/README.md 的 Tools 与 Error Handling；教程 ch05-tools、pr05-tools、pr06-events。
+-->
+
+---
 name: pi-runtime
 class: talk-runtime
 clicks: 4
@@ -560,11 +733,13 @@ clicks: 4
 <!--
 **本页目标｜约 3 分钟**
 
-验证运行机制，重点看工具结果与循环计数，避免重复第 6 页的完整故事。
+验证运行机制，重点看工具结果与循环计数，避免重复第 8 页的完整故事。
 
 **先说明实验边界**
 
 “这里是已保存的本地运行记录。实际 Pi core 1.4.0 负责调度，模型回复由脚本预设，read、edit、bash 是精简自定义教学工具。文件读写和 Node 测试真实发生在独立临时目录。”网页本身只展示记录。
+
+补一句版本口径：“这是核对时的版本，Pi 当前已经更新到 1.9.x。演示用固定依赖复现，机制没有变。”
 
 **按五个状态讲**
 
@@ -580,13 +755,75 @@ clicks: 4
 
 **操作与衔接**
 
-默认继续第 13 页。只有事先决定加入且配置好模型，才在此切换真实 Pi 会话，观察“请求了什么、返回了什么、下一步如何变化”，准备见 README。
+默认继续第 16 页。只有事先决定加入且配置好模型，才在此切换真实 Pi 会话，观察“请求了什么、返回了什么、下一步如何变化”，准备见 README。
 
 如果听众要求复现，可在本稿源码目录的终端运行 `pnpm --dir demo/pi-runtime demo`。它无需模型，依赖须提前安装。终端会给出完整 report.json 路径。运行失败就保留报错，继续展示已保存记录，不把它称为本次现场成功。
 
 **来源备查，不用念**
 
 来源：demo/pi-runtime/run.mjs、result.json、独立 pnpm-lock.yaml。页面只展示记录，不运行本机命令。
+-->
+
+---
+name: hooks
+class: talk-hooks
+clicks: 3
+---
+
+<div class="section-label">想加能力，挂在哪里</div>
+<h1>看，还是改。</h1>
+<div class="slide-lead">两条事件通道，差别只在一句：Agent 等不等你的返回值。</div>
+
+<div class="hooks-grid">
+<div class="hooks-col" :class="{ current: $clicks === 0 }">
+<span class="hooks-tag">只观察</span>
+<b>subscribe</b>
+<em>Agent 不等你，返回值丢弃。适合渲染界面、记日志、转发事件。</em>
+</div>
+<div class="hooks-col" :class="{ current: $clicks === 1 }">
+<span class="hooks-tag">可干预</span>
+<b>扩展钩子</b>
+<em>Agent 等你的返回值。适合拦工具、改上下文、换提示词。</em>
+</div>
+</div>
+
+<div class="hooks-points" v-click="2">
+<span>只有扩展能收到的决策点</span>
+<div>
+<code>tool_call</code><i>工具执行前，可拦截</i>
+<code>tool_result</code><i>工具执行后，可改结果</i>
+<code>context</code><i>发给模型前，可改消息</i>
+</div>
+</div>
+
+<div class="hooks-foot">拦截失败时宁可错杀：扩展在 tool_call 出错，框架会拦下这次调用，而不是放行。</div>
+
+<!--
+**本页目标｜约 2 分钟**
+
+回答听众最可能问的问题：我想加审计、加拦截、改上下文，该挂在哪里。
+
+**按画面讲**
+
+- 初始，只观察：“订阅事件是最轻的方式。Agent 不等你的返回值，所以只能看，不能改。渲染界面、记日志、把事件转发给前端，都用这条。”
+- 点击 1，可干预：“扩展钩子不一样，Agent 会等你的返回值。所以你能拦工具、改上下文、换提示词。”
+- 点击 2，决策点：“有几个关键事件只有扩展能收到。最常用的是三个：工具执行前可以拦截，工具执行后可以改结果，发给模型之前可以改消息。”
+
+**关键一句**
+
+判断用哪条通道，只问一句：你的代码要不要改变 Agent 的行为。要，就写扩展；不要，订阅就够了。
+
+**边界说明**
+
+事件名与能力随版本变化，以固定版本源码和官方文档为准。扩展运行在 Agent 进程内，拥有与宿主相同的权限。
+
+**过渡**
+
+“同样一套职责，各家是怎样组织的？”
+
+**来源备查，不用念**
+
+来源：Pi 固定版本 packages/agent/README.md 的 Event Types 与 Extensions；教程 ch07-event-driven、pr06-events。
 -->
 
 ---
@@ -658,7 +895,7 @@ clicks: 2
 
 “理解一个 Coding Agent，可以问：谁决定下一步，谁执行，结果怎样回来，进度怎样接上，最后凭什么说完成。”
 
-主讲到此结束，停下来接提问。后面四页是按需使用的附录，不默认全部继续播放。
+主讲到此结束，停下来接提问。后面五页是按需使用的附录，不默认全部继续播放。
 -->
 
 ---
@@ -754,7 +991,7 @@ node demo/check.mjs
 
 **衔接**
 
-验证问题回答完即可回到提问。若问“实际修改怎样发生”，回到第 12 页运行记录。
+验证问题回答完即可回到提问。若问“实际修改怎样发生”，回到第 15 页运行记录。
 -->
 
 ---
@@ -780,7 +1017,7 @@ transition: none
 - 点击 Claude Code：“用收集上下文、行动和验证解释循环，工具与上下文管理位于模型外围。”
 - 点击 OpenCode：“看主 Agent、子 Agent 以及工具权限怎样按任务配置。”
 
-只切换听众问到的产品，不必再完整讲一遍第 13 页。图中箭头表示职责关系，不是精确的时序或所有产品共用的内部协议。
+只切换听众问到的产品，不必再完整讲一遍第 17 页。图中箭头表示职责关系，不是精确的时序或所有产品共用的内部协议。
 
 **边界与衔接**
 
@@ -830,4 +1067,62 @@ transition: none
 **结束**
 
 “今天先抓住行动与反馈这个循环。有了这个基础，再看 Skills、MCP、会话树或多 Agent，就更容易知道它们补在哪个位置。”
+-->
+
+---
+name: reading
+transition: none
+---
+
+# 附录：课后阅读路线
+
+<div class="reading-grid">
+<div>
+<span class="reading-tag">只想用起来</span>
+<b>P01 环境部署</b>
+<b>P03 模型配置</b>
+<b>P07 准备上线</b>
+<em>先跑通，再判断内网模型能不能接，最后封装成服务。</em>
+</div>
+<div>
+<span class="reading-tag">想改能力</span>
+<b>M05 工具系统</b>
+<b>M07 事件驱动</b>
+<b>P05 定义工具</b>
+<b>P06 事件监听</b>
+<em>工具怎么被管住，能力挂在哪个环节。</em>
+</div>
+<div>
+<span class="reading-tag">想读源码</span>
+<b>M03 Agent Loop</b>
+<b>M06 消息系统</b>
+<b>M09 上下文压缩</b>
+<b>M10 会话管理</b>
+<em>循环、消息、压缩与存储，四条主线。</em>
+</div>
+</div>
+
+<ul class="source-list mt-6">
+<li><a href="https://www.dgzhuya.com/">冬瓜的 Pi Agent 教程</a><span>17 章双轨：源码学习 + 实战上手</span></li>
+<li><a href="https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/how-pi-works.md">Pi · How Pi Works</a><span>官方对循环、上下文、会话与扩展的概述</span></li>
+</ul>
+
+<p class="muted small mt-6">教程基于 Pi v0.80.2 / v0.83.0，机制仍然成立；API、事件名与默认值以官方文档和源码为准。</p>
+
+<!--
+**本页用途｜可选，约 1 分钟**
+
+给课后想继续深入的人一条路线，不逐条朗读。
+
+**可以这样介绍**
+
+“今天讲的是主线。想继续深入，按你的目的选一条：只想用起来，看环境、模型配置和上线；想改能力，看工具系统和事件；想读源码，从循环、消息、压缩、会话四条主线进去。”
+
+**操作**
+
+只有听众追问时才点链接。
+
+**备查**
+
+教程基于 v0.80.2 / v0.83.0，Pi 当前版本更新较快。讲机制时以教程为主，讲 API 和默认值时以官方文档为准。
 -->
