@@ -46,8 +46,8 @@ class: talk-diagram
 clicks: 3
 ---
 
-<h1>Pi 把一次请求拆成八个环节。</h1>
-<div class="slide-lead">三层结构决定职责边界，八个环节决定一次请求怎么走完。</div>
+<h1>全景：三层结构与八个环节</h1>
+<div class="slide-lead">一次请求从进入会话到落盘，依次经过下面八个环节。</div>
 
 <MechanismDiagram kind="architecture" :step="$clicks" />
 
@@ -88,14 +88,14 @@ class: talk-diagram
 clicks: 4
 ---
 
-<h1>先决定模型能看到什么。</h1>
+<h1>上下文：先决定模型能看到什么</h1>
 <div class="slide-lead">规则、目标、观察结果和工具定义，在这里组装成本轮输入。</div>
 
 <MechanismDiagram kind="context" :step="$clicks" />
 
 <div class="fact-list">
 <div>系统提示词由基础人设、上下文文件、技能目录拼装而成，技能全文按需加载。</div>
-<div>历史只取当前分支，不是整个会话文件。</div>
+<div>历史只取当前分支，其他分支不进入本轮输入。</div>
 <div>组装后经过裁剪与注入，再翻译成模型认识的消息格式。</div>
 </div>
 
@@ -135,7 +135,7 @@ class: talk-diagram
 clicks: 3
 ---
 
-<h1>模型只认识三种消息。</h1>
+<h1>消息：模型只认识三种</h1>
 <div class="slide-lead">功能层要七种，模型层只要三种；翻译发生在最后一次调用之前。</div>
 
 <MechanismDiagram kind="messages" :step="$clicks" />
@@ -176,7 +176,7 @@ class: talk-diagram
 clicks: 2
 ---
 
-<h1>一个循环，接多个模型。</h1>
+<h1>模型调用：一个循环接多个提供商</h1>
 <div class="slide-lead">适配层只约定输入和输出，不规定中间怎么实现。</div>
 
 <MechanismDiagram kind="adapter" :step="$clicks" />
@@ -217,7 +217,7 @@ class: talk-diagram
 clicks: 3
 ---
 
-<h1>工具是一条管道，不是一个函数。</h1>
+<h1>工具系统：一次调用要穿过校验、钩子与执行</h1>
 <div class="slide-lead">名称定位实现，参数按 Schema 校验，调用 ID 把结果关联回请求。</div>
 
 <MechanismDiagram kind="contract" :step="$clicks" />
@@ -263,13 +263,13 @@ class: talk-diagram
 clicks: 4
 ---
 
-<h1>有工具请求就继续，没有就停。</h1>
+<h1>循环：什么时候继续，什么时候结束</h1>
 <div class="slide-lead">一个 turn 是一次模型调用加一批工具；一次完整运行是多个 turn。</div>
 
 <MechanismDiagram kind="loop" :step="$clicks" />
 
 <div class="fact-list">
-<div>结束不等于成功：结束原因可能是正常完成、出错或被取消。</div>
+<div>结束原因可能是正常完成、出错或被取消。</div>
 <div>运行中可以插话：等这一批工具跑完再注入。</div>
 <div>也可以追加：Agent 本来要停时，再跑一轮。</div>
 </div>
@@ -306,7 +306,7 @@ class: talk-runtime
 clicks: 4
 ---
 
-<h1>让 Pi 的循环，真正跑一次。</h1>
+<h1>真实运行：核对结果是否回到下一次输入</h1>
 <PiRuntimeProof :step="$clicks" />
 
 <!--
@@ -347,7 +347,7 @@ class: talk-diagram
 clicks: 2
 ---
 
-<h1>保存过，不等于本轮可见。</h1>
+<h1>会话与上下文：本轮输入从哪里来</h1>
 <div class="slide-lead">会话记录是完整的；本轮上下文是筛选和压缩之后的结果。</div>
 
 <MechanismDiagram kind="session" :step="$clicks" />
@@ -371,7 +371,7 @@ clicks: 2
 
 **关键一句**
 
-切点不是“哪里能切”，而是“哪里值得保留”：从最新消息往回累加，因为最近的上下文最重要。摘要用固定模板，是为了让模型每个维度都必须填一遍，而不是自由发挥。
+切点从最新消息往回累加，保留最近的上下文，因为越近的内容越关键。摘要用固定模板，让模型每个维度都必须填一遍。
 
 **过渡**
 
@@ -388,8 +388,8 @@ class: talk-diagram
 clicks: 3
 ---
 
-<h1>回退换的是对话，不是磁盘。</h1>
-<div class="slide-lead">会话是一棵只追加的树；换分支只是移动当前位置。</div>
+<h1>会话分支：换分支只移动当前位置</h1>
+<div class="slide-lead">会话是一棵只追加的树；旧分支保留，离开时可以生成摘要。</div>
 
 <MechanismDiagram kind="branch" :step="$clicks" />
 
@@ -431,8 +431,8 @@ class: talk-diagram
 clicks: 3
 ---
 
-<h1>看，还是改。</h1>
-<div class="slide-lead">两条通道，差别只在一句：Agent 等不等你的返回值。</div>
+<h1>事件与扩展：观察与干预的两条通道</h1>
+<div class="slide-lead">订阅只能观察，扩展可以干预；差别在于 Agent 等不等你的返回值。</div>
 
 <MechanismDiagram kind="events" :step="$clicks" />
 
@@ -477,14 +477,14 @@ class: talk-diagram
 clicks: 2
 ---
 
-<h1>模型请求不等于授权。</h1>
-<div class="slide-lead">Pi 没有内建权限系统，边界来自运行环境。</div>
+<h1>权限边界：Pi 靠运行环境限权</h1>
+<div class="slide-lead">模型请求要经过执行策略，最终受环境隔离限制。</div>
 
 <MechanismDiagram kind="boundary" :step="$clicks" />
 
 <div class="fact-list">
 <div>默认以启动它的用户权限运行，不会每次调用都弹窗确认。</div>
-<div>项目里的文件、命令输出和模型回复都可能夹带指令，属于外部数据，不是用户授权。</div>
+<div>项目里的文件、命令输出和模型回复都可能夹带指令，属于外部数据，需要独立检查权限。</div>
 <div>要真正的边界，只能靠容器、虚拟机或策略沙箱。</div>
 </div>
 
@@ -495,13 +495,13 @@ clicks: 2
 
 **按画面讲**
 
-- 初始，模型请求：“提示里的约定只能指导行为，不是强制。”
+- 初始，模型请求：“提示里的约定只能指导行为，起不到强制作用。”
 - 点击 1，执行策略：“允许、拒绝或批准，取决于实现和配置。”
 - 点击 2，真实环境：“文件、进程、网络，最终由环境隔离限制影响范围。”
 
 **关键一句**
 
-看转录、用信任机制、审查改动，都不等于安全边界。真正的边界是限制它能访问和影响的范围。
+看转录、用信任机制、审查改动，都替代不了隔离。真正的边界是限制它能访问和影响的范围。
 
 **过渡**
 
@@ -616,7 +616,7 @@ transition: none
 
 **边界**
 
-不做能力排他性排名，不推断闭源实现。图中箭头表示职责关系，不是精确时序。
+不做能力排他性排名，不推断闭源实现。图中箭头表示职责关系，不表示精确时序。
 -->
 
 ---
