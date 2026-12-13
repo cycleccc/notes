@@ -36,7 +36,7 @@ pnpm dev --port 3030
 | 10 | Session 分支 | 只追加的 session 树，换 branch 不回滚磁盘 |
 | 11 | Event 与 Extension | subscribe 只能观察，extension 可以干预；决策点 event |
 | 12 | 权限边界 | Pi 没有内建权限系统，边界来自运行环境 |
-| 13 | 收束 | 五个问题，可复用的判断框架 |
+| 13 | 收束 | 回扣开场：八个环节就是 Harness |
 | 14–16 | 附录 | 修复前后实际用例、四款产品公开设计、来源与课后阅读 |
 
 ## 动画与演讲控制

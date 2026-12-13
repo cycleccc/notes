@@ -72,7 +72,7 @@
 .slidev-layout.talk-control h1 { font:59px/1.25 var(--display); margin-top:48px; }.control-rows { position:absolute; top:181px; right:70px; width:365px; }.control-rows>div { border-bottom:1px solid #ffffff15; padding:20px 0; display:flex; gap:24px; align-items:baseline; opacity:.25; transition:opacity .6s,transform .6s; }.control-rows>div.current { opacity:1; transform:translateX(5px); }.control-rows span { color:#a892bf; font-size:14px; flex-shrink:0; }.control-rows b { color:#dfd0c1; font-size:21px; font-weight:400; }
 .pi-composition { display:grid; grid-template-columns:1.1fr 1fr; gap:52px; margin-top:48px; align-items:center; }.slidev-layout.talk-pi h1 { font:150px/.95 var(--display); margin:0; letter-spacing:-.06em; }.pi-composition h1>span { color:#bea4e0; }.slidev-layout .pi-composition p { font:26px/1.5 var(--display); color:#b4a8c2; margin-top:27px; white-space:nowrap; }.pi-responsibilities { margin-top:8px; }.pi-responsibilities>div { font-size:21px; color:#514b5e; display:flex; gap:22px; margin-bottom:25px; transition:color .6s,transform .6s; }.pi-responsibilities>div:last-child { margin-bottom:0; }.pi-responsibilities>div.current { color:#ded0ee; transform:translateX(7px); }.pi-responsibilities span { font-size:15px; min-width:38px; padding-top:4px; }.pi-responsibilities b { font-weight:400; }.pi-tools { font:17px ui-monospace,Consolas,monospace; color:#a997c2; margin-top:45px; }.pi-tools span { color:#4e455a; margin:0 16px; }
 .slidev-layout.talk-products h1 { font:57px/1.25 var(--display); margin-top:35px; }.product-wordmark-row { display:flex; justify-content:space-between; margin-top:50px; font-size:27px; color:#c8b8dc; font-weight:350; letter-spacing:-.035em; }.product-insight { font-size:21px; color:#aaa0b8; margin-top:39px; }
-.talk-finale { background:radial-gradient(ellipse at 70% 85%,#5b416b3d,transparent 60%),#0c0b10; }.slidev-layout.talk-finale h1 { font:78px/1.2 var(--display); margin-top:43px; letter-spacing:-.05em; }.talk-finale h1>span { color:#ceb5e1; }.finale-formula { color:#c0afcd; font-size:23px; margin-top:35px; }.finale-formula span { margin:0 15px; color:#62566e; }.finale-proof { position:absolute; right:75px; bottom:80px; color:#e4c5a3; font:23px var(--display); }
+.talk-finale { background:radial-gradient(ellipse at 70% 85%,#5b416b3d,transparent 60%),#0c0b10; }.slidev-layout.talk-finale h1 { font:52px/1.2 var(--display); margin-top:30px; letter-spacing:-.05em; }.talk-finale h1>span { color:#ceb5e1; }
 
 /* Supporting evidence stays available in the appendix. */
 .muted { color:var(--muted); }.small,.slidev-layout p.small { font-size:14px; }.mint { color:#8bdac3; }.coral { color:#efc99b; }
@@ -107,9 +107,12 @@
 .stage-chips span { font:13px ui-monospace,"Microsoft YaHei",monospace; color:#a79cac; padding:6px 13px; border:1px solid #ffffff1c; border-radius:999px; }
 .fact-list { margin-top:12px; display:grid; gap:6px; }
 .fact-list>div { font-size:14.5px; line-height:1.5; color:#a99eb3; padding-left:15px; border-left:2px solid #c8b6ff4d; }
-.slidev-layout.talk-finale h1 { font-size:60px; }
-.five-questions { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; max-width:900px; }
-.five-questions span { font-size:19px; color:#d9cbe6; padding:9px 18px; border:1px solid #ffffff24; border-radius:999px; }
+.chain { display:grid; gap:14px; margin-top:38px; }
+.chain-row { display:flex; flex-wrap:wrap; align-items:center; gap:9px 7px; }
+.chain span { font:14px ui-monospace,"Microsoft YaHei",monospace; color:#c3b6d1; padding:7px 13px; border:1px solid #ffffff1f; border-radius:999px; }
+.chain .chain-end { color:#0b0c11; background:#c8b6ff; border-color:#c8b6ff; font-weight:600; }
+.chain i { font-style:normal; font-size:14px; color:#5d5569; }
+.closing-line { font:30px/1.4 var(--display); color:#e4d5ee; margin-top:44px; }
 
 /* Tutorial map: the whole 17-chapter series in four groups. */
 .slidev-layout.talk-map h1 { font:46px/1.25 var(--display); margin:4px 0 0; letter-spacing:-.04em; }

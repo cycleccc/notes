@@ -515,32 +515,42 @@ clicks: 2
 ---
 name: closing
 class: talk-finale
-clicks: 2
+clicks: 1
 ---
 
 <div class="section-label">回到开头</div>
-<h1>理解一个 Agent，<br>问五个<span>问题</span>。</h1>
+<h1>一句话，到一次<span>提交</span>。</h1>
 
-<div class="five-questions" v-click="1">
-<span>谁决定下一步</span>
-<span>tool 怎么被管住</span>
-<span>context 怎么控</span>
-<span>权限怎么限</span>
-<span>状态怎么存</span>
+<div class="chain">
+<div class="chain-row">
+<span class="chain-end">一句话</span>
+<i>→</i><span>context</span>
+<i>→</i><span>message</span>
+<i>→</i><span>model</span>
+<i>→</i><span>tool</span>
+</div>
+<div class="chain-row">
+<span>result</span>
+<i>→</i><span>loop</span>
+<i>→</i><span>session</span>
+<i>→</i><span>extension</span>
+<i>→</i><span class="chain-end">一次提交</span>
+</div>
 </div>
 
-<div class="finale-proof" v-click="2">同一个循环，嵌进不同的产品；能走多远，取决于模型、tool 与证据。</div>
+<div class="closing-line" v-click="1">中间这八个环节，就是 Harness。</div>
+
+<div class="bottom-note">同一个循环可以嵌进不同的产品；想继续深入，附录第 16 页按目的给了三条阅读路线。</div>
 
 <!--
-**本页目标｜约 1 分 30 秒**
+**本页目标｜约 1 分钟**
 
-收束全篇，给听众一个可复用的判断框架。
+回扣开场的问题，把今天走过的链路收成一句话。
 
 **按画面讲**
 
-- 初始：“今天我们沿一次请求走完了八个环节。”
-- 点击 1，五个问题：“以后看任何这类项目，问这五个问题就够了：谁决定下一步、tool 怎么被管住、context 怎么控、权限怎么限、状态怎么存。”
-- 点击 2：“同一个循环可以嵌进不同的产品，Pi 走的是核心加 extension 的路线，OpenCode 这类更偏配置开箱即用。”
+- 初始，读一遍这条链路：“开头我们问，一句话怎么变成一次提交。答案就是这条链：context、message、model、tool、result、loop、session、extension。”
+- 点击 1：“中间这八个环节，就是 Harness。模型负责生成下一步，外面这一圈负责把输入、tool 和结果接起来。”
 
 **结束可以这样说**
 
