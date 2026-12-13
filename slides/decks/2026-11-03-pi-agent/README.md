@@ -1,6 +1,6 @@
 # Pi Agent：从对话到行动
 
-以 Pi 为例，理解 Coding Agent 的运行原理。主讲 18 页，另有 5 页可选附录。
+以 Pi 为例，拆开 Coding Agent 的实现。主讲 13 页，另有 3 页可选附录。
 
 - [在线播放](https://cycleccc.github.io/notes/2026-11-03-pi-agent/#/1)
 - [讲者模式](https://cycleccc.github.io/notes/2026-11-03-pi-agent/#/presenter/1)

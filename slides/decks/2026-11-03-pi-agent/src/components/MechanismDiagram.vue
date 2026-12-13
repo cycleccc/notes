@@ -150,17 +150,17 @@ const show = at => props.step >= (at ?? 0);
 </template>
 
 <style scoped>
-.mechanism-diagram { display: block; width: 100%; height: 310px; overflow: visible; }
-text { text-anchor: middle; fill: #f2f4f3; font-family: inherit; }
-.node { fill: #122521; stroke: #59d6b4; stroke-width: 1.5; }
-.node.coral { stroke: #ff8f70; fill: #2b1e1c; }
+.mechanism-diagram { display: block; width: 100%; height: 300px; overflow: visible; }
+text { text-anchor: middle; fill: #ececf1; font-family: inherit; }
+.node { fill: #17141f; stroke: #c8b6ff; stroke-width: 1.5; }
+.node.coral { stroke: #efc99b; fill: #241c17; }
 .node-title { font-size: 23px; font-weight: 600; }
-.sub { font-size: 16px; fill: #aab7b4; }
-.connector { stroke: #59d6b4; stroke-width: 2; }
-.connector.coral { stroke: #ff8f70; }
-.edge-label { font-size: 16px; fill: #aab7b4; paint-order: stroke; stroke: #0d1514; stroke-width: 7px; stroke-linejoin: round; }
-.diagram-note { font-size: 24px; fill: #ffb89e; }
-.region { fill: transparent; stroke: #ff8f70; stroke-dasharray: 7 6; stroke-width: 1.5; }
+.sub { font-size: 16px; fill: #9292a3; }
+.connector { stroke: #c8b6ff; stroke-width: 2; }
+.connector.coral { stroke: #efc99b; }
+.edge-label { font-size: 16px; fill: #a79cac; paint-order: stroke; stroke: #0b0c11; stroke-width: 7px; stroke-linejoin: round; }
+.diagram-note { font-size: 24px; fill: #efc99b; }
+.region { fill: transparent; stroke: #efc99b; stroke-dasharray: 7 6; stroke-width: 1.5; }
 .reveal { transition: opacity .24s ease; }
 @media (prefers-reduced-motion: reduce) { .reveal { transition: none; } }
 </style>
