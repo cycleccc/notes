@@ -47,7 +47,6 @@ pnpm dev --port 3030
 - 第 8 页 `PiRuntimeProof` 按已保存记录推进五个状态，页面不执行本机命令。
 - 第 14 页用代码变形，并在浏览器实际计算四个用例。
 - 第 15 页 `ProductLens` 没有方向键分步动画，用鼠标点击产品按钮切换。
-- 组件 `RepairReplay` 与 `AgentTrace`、`ContextWindow` 为早期版本遗留，当前正文不再引用。
 
 ## 离线演示
 
