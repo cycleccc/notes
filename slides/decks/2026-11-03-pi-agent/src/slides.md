@@ -515,7 +515,20 @@ clicks: 2
 
 **容易被追问**
 
-extension hook 可以拦截调用，但那是扩展能力，不是权限系统；项目信任只决定加载哪些项目资源，不限制 tool 能访问什么。
+“批准”这套流程是 extension 自己写的，Pi 不提供。官方示例就是监听 `tool_call` 事件，用 `ctx.ui.confirm` 问用户，用户不同意就返回 `{ block: true, reason }`：
+
+```ts
+pi.on("tool_call", async (event, ctx) => {
+  if (isToolCallEventType("bash", event) && event.input.command.includes("rm -rf")) {
+    const ok = await ctx.ui.confirm("Dangerous!", "Allow rm -rf?")
+    if (!ok) return { block: true, reason: "Blocked by user" }
+  }
+})
+```
+
+补充三点：`event.input` 可以就地改写参数，改完不再重新校验；`tool_call` 处理函数出错会直接拦下这次调用（fail-safe）；只有 TUI 和 RPC 模式能弹窗，JSON 与 print 模式下 UI 方法是空操作，扩展只能按规则直接放行或拦截。
+
+项目信任只决定加载哪些项目资源，不限制 tool 能访问什么。
 
 **过渡**
 
