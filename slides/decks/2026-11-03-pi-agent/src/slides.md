@@ -94,9 +94,9 @@ clicks: 4
 <MechanismDiagram kind="context" :step="$clicks" />
 
 <div class="fact-list">
-<div>system prompt 由基础人设、context 文件、skill 目录拼装而成，skill 全文按需加载。</div>
+<div>system prompt 不是上下文之外的东西：它就是 message 列表最前面那条 role 为 system 的 message，tool 定义也挂在它上面。</div>
+<div>它由命名段落拼装：基础人设、tool 说明、规则、context 文件、skill 目录、工作目录；skill 全文按需加载。</div>
 <div>历史只取当前 branch，其他 branch 不进入本轮输入。</div>
-<div>组装后经过裁剪与注入，再翻译成模型认识的 message 格式。</div>
 </div>
 
 <!--
@@ -118,7 +118,9 @@ clicks: 4
 
 **边界说明**
 
-裁剪与翻译分两步：前者处理“留哪些 message”，后者处理“怎么变成模型认识的三种 message”。细节以固定版本源码为准。
+system prompt 不是上下文之外的东西：它就是 message 列表最前面那条 role 为 system 的 message，tool 定义也挂在它上面。它由命名段落拼装，除基础人设外，每段都包在同名标签里，后续可以按名字替换或删除。
+
+裁剪与翻译分两步：前者处理“留哪些 message”，后者处理“怎么变成模型认识的消息”。细节以固定版本源码为准。
 
 **过渡**
 
@@ -135,14 +137,14 @@ class: talk-diagram
 clicks: 3
 ---
 
-<h1>Message：模型只认识三种</h1>
-<div class="slide-lead">功能层要七种，模型层只要三种；翻译发生在最后一次调用之前。</div>
+<h1>Message：内层八种，外层四种</h1>
+<div class="slide-lead">功能层要八种角色，模型层只认四种；翻译发生在最后一次调用之前。</div>
 
 <MechanismDiagram kind="messages" :step="$clicks" />
 
 <div class="fact-list">
-<div>内层 message 字段丰富，服务界面、持久化和可见性控制。</div>
-<div>外层只有 user、assistant、toolResult，翻译有损、单向、最后一刻发生。</div>
+<div>内层八种：system、user、assistant、toolResult、bashExecution、custom、branchSummary、compactionSummary。</div>
+<div>后四种是 coding-agent 的扩展，发送前会翻译成模型认识的消息；外层只有 system、user、assistant、toolResult。</div>
 </div>
 
 <!--
@@ -159,7 +161,11 @@ clicks: 3
 
 **关键一句**
 
-数据结构要同时照顾两个读者：模型只要三种标准 message，功能层需要更丰富的字段。设计时不要为了协议方便提前把数据拍扁，一旦拍扁，界面和持久化就拿不回结构。
+数据结构要同时照顾两个读者：模型只认四种消息，功能层需要八种角色。设计时不要为了协议方便提前把数据拍扁，一旦拍扁，界面和持久化就拿不回结构。
+
+**如果有人追问八种**
+
+system、user、assistant、toolResult 是通用角色；bashExecution（直接跑的命令）、custom（extension 注入的上下文）、branchSummary、compactionSummary 是 coding-agent 的扩展，发送前会翻译成模型认识的消息。
 
 **过渡**
 
@@ -353,9 +359,9 @@ clicks: 2
 <MechanismDiagram kind="session" :step="$clicks" />
 
 <div class="fact-list">
-<div>接近窗口上限时自动 compaction：从最新 message 往回找切点，保留近期内容。</div>
-<div>摘要是结构化模板：目标、约束、进度、关键决策、下一步。</div>
-<div>原始条目不删除，只是在后续请求里被摘要替换。</div>
+<div>截断：单条 tool 输出有行数和字节两个上限（默认 2000 行、50KB），先到先算，不返回半行。</div>
+<div>compaction：接近窗口上限时触发，从最新 message 往回累加找切点；摘要用固定模板，原始条目不删除。</div>
+<div>分支摘要：离开 branch 时，可以把旧 branch 的结论带进新 branch。</div>
 </div>
 
 <!--
@@ -372,6 +378,10 @@ clicks: 2
 **关键一句**
 
 切点从最新 message 往回累加，保留最近的 context，因为越近的内容越关键。摘要用固定模板，让模型每个维度都必须填一遍。
+
+**四层各管一件事**
+
+截断管“单条太大”，组装管“该带哪些”，compaction 管“历史太长”，分支摘要管“换 branch 后别丢结论”。任何一层都不能替代其他层。
 
 **过渡**
 
@@ -478,14 +488,14 @@ clicks: 2
 ---
 
 <h1>权限边界：Pi 靠运行环境限权</h1>
-<div class="slide-lead">模型请求要经过执行策略，最终受环境隔离限制。</div>
+<div class="slide-lead">tool 在 Pi 进程内执行，权限等于启动它的用户。</div>
 
 <MechanismDiagram kind="boundary" :step="$clicks" />
 
 <div class="fact-list">
-<div>默认以启动它的用户权限运行，不会每次调用都弹窗确认。</div>
-<div>项目里的文件、命令输出和模型回复都可能夹带指令，属于外部数据，需要独立检查权限。</div>
-<div>要真正的边界，只能靠容器、虚拟机或策略沙箱。</div>
+<div>Pi 没有内建权限系统：tool 在进程内执行，权限等于启动它的用户，也不会每次调用弹窗确认。</div>
+<div>extension hook 可以拦截调用，但那是扩展能力；项目信任只决定加载哪些项目资源，不限制 tool 能访问什么。</div>
+<div>文件、命令输出和模型回复都可能夹带指令，属于外部数据；要真正的边界，只能靠容器、虚拟机或沙箱。</div>
 </div>
 
 <!--
@@ -496,12 +506,16 @@ clicks: 2
 **按画面讲**
 
 - 初始，模型请求：“提示里的约定只能指导行为，起不到强制作用。”
-- 点击 1，执行策略：“允许、拒绝或批准，取决于实现和配置。”
-- 点击 2，真实环境：“文件、进程、网络，最终由环境隔离限制影响范围。”
+- 点击 1，tool 执行：“tool 在 Pi 进程内运行，权限等于启动它的用户。”
+- 点击 2，真实环境：“文件、进程、网络，只有容器、虚拟机或沙箱能限制影响范围。”
 
 **关键一句**
 
 看转录、用信任机制、审查改动，都替代不了隔离。真正的边界是限制它能访问和影响的范围。
+
+**容易被追问**
+
+extension hook 可以拦截调用，但那是扩展能力，不是权限系统；项目信任只决定加载哪些项目资源，不限制 tool 能访问什么。
 
 **过渡**
 

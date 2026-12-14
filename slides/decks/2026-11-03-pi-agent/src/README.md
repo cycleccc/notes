@@ -26,16 +26,16 @@ pnpm dev --port 3030
 | --- | --- | --- |
 | 1 | 开场 | 一句话到一次提交，约定 Harness 的含义 |
 | 2 | 全景 | 三层结构与八个环节，依赖只能从上往下 |
-| 3 | Context | system prompt、当前 branch、tool 定义与 skill 目录组装成本轮输入 |
-| 4 | Message | 内层七种 message，外层只翻译成模型认识的三种 |
+| 3 | Context | system prompt 是最前面的 system message；当前 branch、tool 定义与 skill 目录组装成本轮输入 |
+| 4 | Message | 内层八种角色，外层只翻译成模型认识的四种 |
 | 5 | 模型 | 适配层统一接口，流式返回与结束原因 |
 | 6 | Tool | 名称定位、参数校验、调用 ID、前置 hook、错误即 message、输出截断 |
 | 7 | 循环 | 什么时候继续、什么时候结束；停止原因与两种干预 |
 | 8 | 真实运行 | 已保存的 Pi 核心运行记录，核对结果回注 |
-| 9 | Session 与 Context | 本轮输入从哪里来；compaction 的触发、切点与结构化摘要 |
+| 9 | Session 与 Context | 本轮输入从哪里来；截断、组装、compaction、分支摘要四层 |
 | 10 | Session 分支 | 只追加的 session 树，换 branch 不回滚磁盘 |
 | 11 | Event 与 Extension | subscribe 只能观察，extension 可以干预；决策点 event |
-| 12 | 权限边界 | Pi 没有内建权限系统，边界来自运行环境 |
+| 12 | 权限边界 | Pi 没有内建权限系统，tool 权限等于启动用户，边界来自运行环境 |
 | 13 | 收束 | 回扣开场：八个环节就是 Harness |
 | 14–16 | 附录 | 修复前后实际用例、四款产品公开设计、来源与课后阅读 |
 

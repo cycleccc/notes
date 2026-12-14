@@ -23,16 +23,16 @@
 | 页 | 机制 | 主要依据 |
 | --- | --- | --- |
 | 2 | 三层结构、依赖方向 | 各包 README、how-pi-works.md |
-| 3 | 上下文组装、当前分支、工具定义与技能目录 | how-pi-works.md 的 Context、agent/README 的 Message Flow |
-| 4 | 两层消息与调用 ID 关联 | message-types.md、agent/README |
+| 3 | system prompt 是最前面的 system message；当前分支、tool 定义与 skill 目录 | how-pi-works.md 的 Context、message-types.md 的 SystemMessage、coding-agent 的 system-prompt.ts、agent/README 的 Message Flow |
+| 4 | 内层八种角色、外层四种、调用 ID 关联 | message-types.md、packages/ai/src/types.ts、agent/README |
 | 5 | 适配层、流式事件与结束原因 | packages/ai、agent/README 的 Event Flow |
 | 6 | 工具管道、钩子、错误即消息、输出截断 | agent-loop.ts 的 prepareToolCall 与 executePreparedToolCall、agent/README 的 Tools 与 Error Handling |
 | 7 | 循环、停止原因与两种干预 | agent-loop.ts、agent/README 的 Steering and Follow-up |
 | 8 | 真实 Pi 核心运行记录 | demo/pi-runtime/run.mjs、result.json、独立 pnpm-lock.yaml |
-| 9 | 会话记录、压缩与本轮上下文 | sessions.md、compaction.md、session-format.md |
+| 9 | 截断、组装、compaction、分支摘要四层 | sessions.md、compaction.md、session-format.md、coding-agent 的 tools/truncate.ts |
 | 10 | 分支与回退，不回滚磁盘 | sessions.md、session-format.md |
 | 11 | 订阅与扩展、决策点事件 | agent/README 的 Event Types 与 Extensions |
-| 12 | 权限边界与提示注入 | security.md、containerization.md |
+| 12 | 无内建权限系统、进程内执行、提示注入 | security.md、containerization.md、extensions.md |
 
 ## 演示边界
 
