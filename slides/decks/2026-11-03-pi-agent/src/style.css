@@ -123,6 +123,11 @@
 .cap-examples>div { border-left:2px solid #c8b6ff4d; padding-left:14px; }
 .cap-examples b { display:block; font-size:16px; font-weight:400; color:#ddd0ea; }
 .cap-examples span { display:block; font-size:14px; color:#9b90aa; margin-top:4px; line-height:1.5; }
+/* Built-in tool appendix: eight rows, so the table runs tighter than the four-row comparison. */
+.slidev-layout .tool-table { font-size:14px; margin-top:14px; }
+.slidev-layout .tool-table td { padding:6px 10px!important; line-height:1.4; }
+.slidev-layout .tool-table td:nth-child(2) { white-space:nowrap; }
+.slidev-layout .tool-table td:first-child { font-size:14px; }
 .jump-link { position:absolute; right:68px; bottom:44px; font-size:14px; color:#cbbdff; }
 .back-link { position:absolute; right:68px; top:56px; font-size:14px; color:#cbbdff; }
 

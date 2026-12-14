@@ -234,6 +234,8 @@ clicks: 3
 <div>输出会被截断，避免一条命令的输出撑爆 context。</div>
 </div>
 
+<a class="jump-link" href="#/14" @click.stop="$slidev.nav.go(14)">延伸：Pi 内置的八把 tool →</a>
+
 <!--
 **本页目标｜约 2 分 30 秒**
 
@@ -253,6 +255,10 @@ clicks: 3
 **边界说明**
 
 完整管道在前后还各有一步：参数预处理和后置 hook（可修改结果）。本页只保留主干。
+
+**延伸**
+
+有人问“Pi 到底给了模型哪些 tool”时，右下角跳到附录第 14 页，那里有八把内置 tool 的参数与输出边界。
 
 **过渡**
 
@@ -452,7 +458,7 @@ clicks: 3
 <div>tool 执行前后、发给模型之前，这几个决策点只有 extension 能收到。</div>
 </div>
 
-<a class="jump-link" href="#/14" @click.stop="$slidev.nav.go(14)">延伸：tool / MCP / skill / extension 怎么选 →</a>
+<a class="jump-link" href="#/15" @click.stop="$slidev.nav.go(15)">延伸：tool / MCP / skill / extension 怎么选 →</a>
 
 <!--
 **本页目标｜约 2 分钟**
@@ -569,7 +575,7 @@ clicks: 1
 
 <div class="closing-line" v-click="1">中间这八个环节，就是 Harness。</div>
 
-<div class="bottom-note">同一个循环可以嵌进不同的产品；想继续深入，附录第 17 页按目的给了三条阅读路线。</div>
+<div class="bottom-note">同一个循环可以嵌进不同的产品；想继续深入，附录第 18 页按目的给了三条阅读路线。</div>
 
 <!--
 **本页目标｜约 1 分钟**
@@ -585,7 +591,66 @@ clicks: 1
 
 “先抓住这条链路，再看 Skills、MCP、多 Agent，就知道它们补在哪个位置。”
 
-主讲到此结束，停下来接提问。后面四页是按需使用的附录。
+主讲到此结束，停下来接提问。后面五页是按需使用的附录。
+-->
+
+---
+name: builtin-tools
+transition: none
+---
+
+# 附录：Pi 内置的八把 tool
+
+<table class="cap-table tool-table">
+<thead><tr><th></th><th>参数</th><th>做什么</th><th>输出边界</th></tr></thead>
+<tbody>
+<tr><td>read</td><td>path · offset? · limit?</td><td>读文本与图片，图片作为附件</td><td>前 2000 行或 50KB；续读用 offset</td></tr>
+<tr><td>write</td><td>path · content</td><td>整文件写入，自动建父目录</td><td>存在即覆盖；同文件改动排队</td></tr>
+<tr><td>edit</td><td>path · edits[]</td><td>精确文本替换，一次可多段</td><td>oldText 必须唯一且不重叠</td></tr>
+<tr><td>bash</td><td>command · timeout?</td><td>执行命令，返回 stdout + stderr</td><td>保留最后 2000 行或 50KB</td></tr>
+<tr><td>powershell</td><td>command · timeout?</td><td>bash 的同构版本</td><td>同 bash</td></tr>
+<tr><td>grep</td><td>pattern · path? · glob?</td><td>按内容搜索，遵守 .gitignore</td><td>100 条或 50KB；单行 500 字符</td></tr>
+<tr><td>find</td><td>pattern · path? · limit?</td><td>按 glob 找文件，遵守 .gitignore</td><td>1000 条或 50KB</td></tr>
+<tr><td>ls</td><td>path? · limit?</td><td>列目录，含 dotfiles</td><td>500 条或 50KB</td></tr>
+</tbody>
+</table>
+
+<div class="cap-examples">
+<div><b>三组内置组合</b><span>默认 read + bash + edit + write；只读 read + grep + find + ls；全开八把</span></div>
+<div><b>用法说明随 tool 进 system prompt</b><span>schema 约束 tool call 格式，snippet 与 guidelines 拼成 tools 段和 rules 段</span></div>
+</div>
+
+<a class="back-link" href="#/6" @click.stop="$slidev.nav.go(6)">← 回到第 6 页</a>
+
+<!--
+**本页用途｜可选，约 1–2 分钟**
+
+有人问“Pi 到底给了模型哪些 tool”“输出为什么会被截断”时使用。第 6 页右下角有跳转链接。
+
+**先纠正一个说法**
+
+默认那一组是 read、bash、edit、write 四把；Pi 一共内置八把，另外四把是 powershell、grep、find、ls。
+
+**按表格讲**
+
+- read：“读文本和图片，图片作为附件回给模型。输出按前 2000 行或 50KB 截断，大文件用 offset 接着读。”
+- write：“整文件写入，不存在就创建、存在就覆盖，父目录自动建。”
+- edit：“精确文本替换。每个 oldText 必须在原文里唯一、互不重叠，逼模型先 read 看清原文再改。”
+- bash：“在当前目录执行，返回 stdout 和 stderr。截断保留的是最后 2000 行，因为报错和结果通常在末尾；被截断时完整输出存临时文件，需要的话可以再去 read。”
+- powershell：“bash 的同构版本，Windows 上用，参数和截断规则一样。”
+- grep / find / ls：“搜内容、找文件、列目录，都遵守 .gitignore，默认上限分别是 100 条、1000 条、500 条。”
+
+**关键一句**
+
+每把 tool 的用法说明跟着 tool 定义走：schema 约束 tool call 的格式，snippet 和 guidelines 拼进 system prompt 的 tools 段和 rules 段。所以换一组 tool，system prompt 里的规则也跟着变。
+
+**边界**
+
+表里是 Pi 的默认值，可按配置调整；数值按固定版本源码核对。
+
+**来源备查，不用念**
+
+来源：packages/coding-agent/src/core/tools/ 下的 index.ts、read.ts、write.ts、edit.ts、bash.ts、powershell.ts、grep.ts、find.ts、ls.ts、truncate.ts，以及 core/system-prompt.ts。
 -->
 
 ---
