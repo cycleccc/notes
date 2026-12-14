@@ -447,10 +447,12 @@ clicks: 3
 <MechanismDiagram kind="events" :step="$clicks" />
 
 <div class="fact-list">
-<div>subscribe 只能观察：渲染界面、记日志、转发 event。</div>
+<div>extension 是加载进 Pi 进程的模块，可注册 tool、命令和事件处理；subscribe 只能观察。</div>
 <div>extension 可以干预：拦 tool、改 context、换 prompt，Agent 会等你的返回值。</div>
 <div>tool 执行前后、发给模型之前，这几个决策点只有 extension 能收到。</div>
 </div>
+
+<a class="jump-link" href="#/14" @click.stop="$slidev.nav.go(14)">延伸：tool / MCP / skill / extension 怎么选 →</a>
 
 <!--
 **本页目标｜约 2 分钟**
@@ -567,7 +569,7 @@ clicks: 1
 
 <div class="closing-line" v-click="1">中间这八个环节，就是 Harness。</div>
 
-<div class="bottom-note">同一个循环可以嵌进不同的产品；想继续深入，附录第 16 页按目的给了三条阅读路线。</div>
+<div class="bottom-note">同一个循环可以嵌进不同的产品；想继续深入，附录第 17 页按目的给了三条阅读路线。</div>
 
 <!--
 **本页目标｜约 1 分钟**
@@ -583,7 +585,54 @@ clicks: 1
 
 “先抓住这条链路，再看 Skills、MCP、多 Agent，就知道它们补在哪个位置。”
 
-主讲到此结束，停下来接提问。后面三页是按需使用的附录。
+主讲到此结束，停下来接提问。后面四页是按需使用的附录。
+-->
+
+---
+name: capabilities
+transition: none
+---
+
+# 附录：能力从哪来，怎么被选中
+
+<table class="cap-table">
+<thead><tr><th></th><th>是什么</th><th>模型怎么知道</th><th>谁决定用</th></tr></thead>
+<tbody>
+<tr><td>tool</td><td>一个可执行函数</td><td>name、description、parameters 写进 system prompt</td><td>模型看描述</td></tr>
+<tr><td>MCP</td><td>外部服务器的 tool，注册成 mcp__服务器__tool</td><td>看 exposure：direct 直接声明，deferred 等 tool_search，codemode 只给脚本</td><td>模型、脚本或搜索</td></tr>
+<tr><td>skill</td><td>一个目录：SKILL.md 加脚本、参考、素材</td><td>只把 name、description 和路径放进 prompt</td><td>模型匹配后自己 read 全文</td></tr>
+<tr><td>extension</td><td>加载进 Pi 进程的模块</td><td>不进 prompt</td><td>你写的代码在固定环节触发</td></tr>
+</tbody>
+</table>
+
+<div class="cap-examples">
+<div><b>搜资料、查文档</b><span>MCP：接文档搜索或代码搜索服务器</span></div>
+<div><b>读 PDF、跑固定流程</b><span>skill：SKILL.md 写清步骤和脚本路径</span></div>
+<div><b>调内部接口</b><span>tool：在 extension 里注册一个 query_order</span></div>
+<div><b>拦危险命令、加审计</b><span>extension 事件：tool_call 里用 ctx.ui.confirm 问用户</span></div>
+</div>
+
+<a class="back-link" href="#/11" @click.stop="$slidev.nav.go(11)">← 回到第 11 页</a>
+
+<!--
+**本页用途｜可选，约 1–2 分钟**
+
+有人问“extension 到底是什么”“MCP 和 skill 怎么被选中”时使用。第 11 页右下角有跳转链接。
+
+**按表格讲**
+
+- tool：“模型看 system prompt 里的名称和描述，自己决定要不要调。”
+- MCP：“外部服务器的 tool 被注册成 mcp__服务器__tool。默认 exposure 是 codemode，不直接声明给模型，模型写脚本去调；deferred 要先被 tool_search 找到；direct 才像内置 tool 一样声明。”
+- skill：“它不是 tool，不会被调用。启动时只把名称、描述和路径放进 prompt，模型觉得相关就自己 read 那个 SKILL.md。”
+- extension：“进程内的模块，可以注册 tool、命令和事件处理，它不进 prompt，由你写的代码在固定环节触发。”
+
+**按例子讲**
+
+“想搜资料或查文档，接 MCP；想给一套固定做法，写 skill；想多一个动作，注册 tool；想拦危险命令或加审计，用 extension 的事件。”
+
+**边界**
+
+extension 以宿主完整权限运行，只能装信任的来源。
 -->
 
 ---

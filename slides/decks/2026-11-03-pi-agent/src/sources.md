@@ -33,12 +33,13 @@
 | 10 | 分支与回退，不回滚磁盘 | sessions.md、session-format.md |
 | 11 | 订阅与扩展、决策点事件 | agent/README 的 Event Types 与 Extensions |
 | 12 | 无内建权限系统、进程内执行、提示注入 | security.md、containerization.md、extensions.md |
+| 14 | tool、MCP、skill、extension 的定位与选中方式 | extensions.md、mcp.md、skills.md、codemode.md |
 
 ## 演示边界
 
 - 第 2–7、9–12 页的职责图表示职责与数据流向，不是每次调用的严格调用栈，也不代表所有产品共用的内部协议。
 - 第 8 页展示实际 Pi 核心循环的保存记录，使用预设模型回复与自定义教学工具；模型没有实际推理，因此不证明 Pi CLI 或任何模型能自主解决任务。页面只读取 `result.json`，不执行本机命令。
-- 附录第 14 页在浏览器计算示例，不等于 Pi 在本机执行工具。
+- 附录第 15 页在浏览器计算示例，不等于 Pi 在本机执行工具。
 - `demo/` 可离线重放修复前后的行为，输出来自实际断言。
 - 省略了校验、错误处理、取消、并发与流式执行的实现细节，以固定版本源码为准。
 - `/tree` 和 `/fork` 操作的是会话，不会自动回滚磁盘文件。

@@ -114,6 +114,18 @@
 .chain i { font-style:normal; font-size:14px; color:#5d5569; }
 .closing-line { font:30px/1.4 var(--display); color:#e4d5ee; margin-top:44px; }
 
+/* Capability comparison appendix and the jump link from the events page. */
+.slidev-layout .cap-table { font-size:14.5px; width:100%; margin-top:18px; }
+.slidev-layout .cap-table th { font-weight:400; color:#8e7fa6; font-size:13px; text-align:left; padding:6px 10px!important; }
+.slidev-layout .cap-table td { padding:8px 10px!important; color:#b9adc6; line-height:1.45; vertical-align:top; }
+.slidev-layout .cap-table td:first-child { color:#e0d2ec; font:15px ui-monospace,Consolas,monospace; white-space:nowrap; }
+.cap-examples { display:grid; grid-template-columns:1fr 1fr; gap:10px 30px; margin-top:18px; }
+.cap-examples>div { border-left:2px solid #c8b6ff4d; padding-left:14px; }
+.cap-examples b { display:block; font-size:16px; font-weight:400; color:#ddd0ea; }
+.cap-examples span { display:block; font-size:14px; color:#9b90aa; margin-top:4px; line-height:1.5; }
+.jump-link { position:absolute; right:68px; bottom:44px; font-size:14px; color:#cbbdff; }
+.back-link { position:absolute; right:68px; top:56px; font-size:14px; color:#cbbdff; }
+
 /* Tutorial map: the whole 17-chapter series in four groups. */
 .slidev-layout.talk-map h1 { font:46px/1.25 var(--display); margin:4px 0 0; letter-spacing:-.04em; }
 .talk-map .slide-lead { margin-top:11px; }
